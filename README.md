@@ -19,6 +19,7 @@ O repositório é público para que o Argo CD o leia por HTTPS, sem credenciais.
 |---|---|---|
 | MetalLB 0.16.2 | `metallb-system` | Entrega IPs externos (pool `10.10.10.200-220`, modo L2) a Services do tipo LoadBalancer. O pool e o anúncio L2 ficam em `templates/` e entram numa *sync wave* posterior à do controlador |
 | Traefik 43.4.0 (v3.8.3) | `traefik` | Controlador de Ingress, com o IP fixo `10.10.10.200` |
+| Redis 8.10 | `prod` | Redis do carrinho: instância única, sem persistência (`emptyDir`), exposta como `redis-cart:6379` para o `cartservice`. Manifestos simples em `platform/redis/`, sem chart |
 | Ingress do Argo CD | `argocd` | `argocd.local` → `argocd-server`, atendido pelo Traefik. Manifesto simples em `platform/argocd/`, sem chart. O Argo CD em si é instalado na preparação do cluster, sem Ingress |
 
 Os namespaces das ferramentas são criados pelo Argo CD (`CreateNamespace`). Os de ambiente das aplicações (`prod`) são criados na preparação do cluster, fora deste repositório.
