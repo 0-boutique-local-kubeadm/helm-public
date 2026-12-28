@@ -1,0 +1,13 @@
+# Faixa de IPs que o MetalLB pode entregar a Services do tipo LoadBalancer.
+# Fora dos IPs dos nós (10.10.10.10 a .12) e do gateway (10.10.10.1), dentro da rede do cluster.
+apiVersion: metallb.io/v1beta1
+kind: IPAddressPool
+metadata:
+  name: cluster-pool
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"  # depois do controlador e do webhook do MetalLB (onda 0)
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true  # o CRD só existe depois que o chart é aplicado
+spec:
+  addresses:
+    - 10.10.10.200-10.10.10.220

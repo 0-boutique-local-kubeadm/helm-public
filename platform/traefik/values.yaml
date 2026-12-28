@@ -1,0 +1,6 @@
+# Valores do chart oficial do Traefik; só o que difere do padrão do chart.
+service:
+  annotations:
+    # Fixa o IP do Traefik no primeiro IP do pool do MetalLB; sem isso o MetalLB escolheria qualquer IP livre da faixa,
+    # e o IP poderia mudar ao recriar o Service.
+    metallb.io/loadBalancerIPs: 10.10.10.200

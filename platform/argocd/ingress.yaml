@@ -1,0 +1,21 @@
+# Ingress da interface web e da API do Argo CD, atendido pelo Traefik.
+# O Argo CD em si é instalado na preparação do cluster (sem Ingress); este arquivo só acrescenta a entrada HTTP.
+# O Ingress é aceito antes de o Traefik existir: fica parado e passa a funcionar quando o Traefik sobe.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: argocd-server
+  namespace: argocd
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: argocd.local  # resolvido pelo /etc/hosts do notebook, apontando para o IP do Traefik
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: argocd-server
+                port:
+                  number: 80  # o argocd-server atende HTTP puro (server.insecure)

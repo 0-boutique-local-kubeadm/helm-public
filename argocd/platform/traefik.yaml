@@ -1,0 +1,34 @@
+# Application do Argo CD: instala o chart oficial do Traefik no namespace traefik,
+# com os valores de platform/traefik/values.yaml (duas fontes: o chart e este repositório).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: traefik
+  namespace: argocd
+spec:
+  project: platform  # AppProject com permissão para recursos de cluster e qualquer namespace
+  sources:
+    - repoURL: https://traefik.github.io/charts  # repositório do chart oficial
+      chart: traefik
+      targetRevision: 43.4.0  # versão fixada (Traefik v3.8.3)
+      helm:
+        valueFiles:
+          - $values/platform/traefik/values.yaml  # "$values" aponta para a fonte com ref: values (abaixo)
+    - repoURL: https://github.com/0-boutique-local-kubeadm/helm-public.git
+      targetRevision: main
+      ref: values  # só dá um nome a este repositório, para o valueFiles acima
+  destination:
+    server: https://kubernetes.default.svc  # o próprio cluster
+    namespace: traefik
+  syncPolicy:
+    automated:
+      prune: true  # remove do cluster o que saiu do git
+      selfHeal: true  # desfaz alteração manual feita no cluster
+    syncOptions:
+      - CreateNamespace=true  # o Argo CD cria o namespace da ferramenta
+    retry:
+      limit: 5  # tenta de novo se falhar (ex.: CRD ainda não registrado)
+      backoff:
+        duration: 10s
+        factor: 2
+        maxDuration: 3m

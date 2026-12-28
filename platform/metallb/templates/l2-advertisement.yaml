@@ -1,0 +1,12 @@
+# Anuncia os IPs do pool por ARP (modo L2) na rede local; o notebook está na mesma rede (ponte virbr2).
+apiVersion: metallb.io/v1beta1
+kind: L2Advertisement
+metadata:
+  name: cluster-l2
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  ipAddressPools:
+    - cluster-pool

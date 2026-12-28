@@ -1,0 +1,20 @@
+# Application do Argo CD: aplica os arquivos de platform/argocd (o Ingress do próprio Argo CD) no namespace argocd.
+# Sem chart: a pasta só tem manifestos Kubernetes comuns.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: argocd-ingress
+  namespace: argocd
+spec:
+  project: platform  # AppProject com permissão para recursos de cluster e qualquer namespace
+  source:
+    repoURL: https://github.com/0-boutique-local-kubeadm/helm-public.git
+    targetRevision: main
+    path: platform/argocd  # pasta com os manifestos
+  destination:
+    server: https://kubernetes.default.svc  # o próprio cluster
+    namespace: argocd  # já existe (criado com o Argo CD)
+  syncPolicy:
+    automated:
+      prune: true  # remove do cluster o que saiu do git
+      selfHeal: true  # desfaz alteração manual feita no cluster

@@ -1,0 +1,3 @@
+# Valores repassados ao chart oficial (a chave "metallb" é o nome da dependência).
+# O pool de IPs e o anúncio L2 não são valores do chart oficial: são recursos próprios, em templates/.
+metallb: {}

@@ -1,0 +1,30 @@
+# Application do Argo CD: instala platform/metallb no namespace metallb-system.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: metallb
+  namespace: argocd
+spec:
+  project: platform  # AppProject com permissão para recursos de cluster e qualquer namespace
+  source:
+    repoURL: https://github.com/0-boutique-local-kubeadm/helm-public.git
+    targetRevision: main
+    path: platform/metallb  # pasta do chart neste repositório
+  destination:
+    server: https://kubernetes.default.svc  # o próprio cluster
+    namespace: metallb-system
+  syncPolicy:
+    automated:
+      prune: true  # remove do cluster o que saiu do git
+      selfHeal: true  # desfaz alteração manual feita no cluster
+    syncOptions:
+      - CreateNamespace=true  # o Argo CD cria o namespace da ferramenta
+    managedNamespaceMetadata:
+      labels:
+        pod-security.kubernetes.io/enforce: privileged  # o speaker usa rede do nó e precisa de permissões elevadas
+    retry:
+      limit: 5  # tenta de novo se falhar (ex.: CRD ainda não registrado)
+      backoff:
+        duration: 10s
+        factor: 2
+        maxDuration: 3m

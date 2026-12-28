@@ -1,0 +1,9 @@
+apiVersion: v2
+name: metallb
+description: MetalLB (IPs externos para Services LoadBalancer) com o pool de IPs e o anúncio L2 do cluster
+type: application
+version: 0.1.0  # versão deste chart "embrulho"
+dependencies:
+  - name: metallb  # chart oficial
+    version: 0.16.2  # versão fixada
+    repository: https://metallb.github.io/metallb

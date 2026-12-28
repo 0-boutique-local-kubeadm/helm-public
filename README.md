@@ -1,0 +1,24 @@
+# helm-public
+
+Charts Helm e definições do Argo CD do cluster Kubernetes local do projeto de estudo **Online Boutique** (demo de microsserviços do Google), montado com kubeadm em 3 VMs. O Argo CD lê este repositório e aplica o conteúdo no cluster (GitOps: o git é a fonte da verdade; o cluster converge para ele).
+
+O repositório é público para que o Argo CD o leia por HTTPS, sem credenciais. Não guarda segredos.
+
+## Estrutura
+
+| Pasta | Conteúdo |
+|---|---|
+| `argocd/platform/` | Uma `Application` do Argo CD por ferramenta de plataforma: de onde vem o chart, em qual namespace instalar e a política de sincronização. Usam o `AppProject` `platform` |
+| `argocd/apps/` | Idem, para as aplicações da loja (`AppProject` `apps`; ainda sem conteúdo) |
+| `platform/<ferramenta>/` | Configuração de cada ferramenta. Com recursos próprios além do chart oficial (MetalLB), é um chart "embrulho": `Chart.yaml` com o chart oficial como dependência (versão fixada), `values.yaml` e `templates/`. Sem recursos extras (Traefik), é só o `values.yaml`, lido pela Application junto com o chart oficial (várias fontes) |
+| `apps/` | Charts das aplicações da loja (ainda sem conteúdo) |
+
+## Plataforma
+
+| Ferramenta | Namespace | Função |
+|---|---|---|
+| MetalLB 0.16.2 | `metallb-system` | Entrega IPs externos (pool `10.10.10.200-220`, modo L2) a Services do tipo LoadBalancer. O pool e o anúncio L2 ficam em `templates/` e entram numa *sync wave* posterior à do controlador |
+| Traefik 43.4.0 (v3.8.3) | `traefik` | Controlador de Ingress, com o IP fixo `10.10.10.200` |
+| Ingress do Argo CD | `argocd` | `argocd.local` → `argocd-server`, atendido pelo Traefik. Manifesto simples em `platform/argocd/`, sem chart. O Argo CD em si é instalado na preparação do cluster, sem Ingress |
+
+Os namespaces das ferramentas são criados pelo Argo CD (`CreateNamespace`). Os de ambiente das aplicações (`prod`) são criados na preparação do cluster, fora deste repositório.
