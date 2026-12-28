@@ -1,0 +1,9 @@
+apiVersion: v2
+name: checkoutservice
+description: Finalização do pedido (Go, gRPC); orquestra catálogo, frete, pagamento, e-mail, moeda e carrinho
+type: application
+version: 0.1.0
+dependencies:
+  - name: boutique-common
+    version: 0.1.0
+    repository: "file://../boutique-common"

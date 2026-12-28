@@ -1,0 +1,9 @@
+apiVersion: v2
+name: loadgenerator
+description: Gerador de tráfego (Python, Locust) contra o frontend
+type: application
+version: 0.1.0
+dependencies:
+  - name: boutique-common
+    version: 0.1.0
+    repository: "file://../boutique-common"

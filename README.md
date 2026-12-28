@@ -9,9 +9,10 @@ O repositório é público para que o Argo CD o leia por HTTPS, sem credenciais.
 | Pasta | Conteúdo |
 |---|---|
 | `argocd/platform/` | Uma `Application` do Argo CD por ferramenta de plataforma: de onde vem o chart, em qual namespace instalar e a política de sincronização. Usam o `AppProject` `platform` |
-| `argocd/apps/` | Idem, para as aplicações da loja (`AppProject` `apps`; ainda sem conteúdo) |
+| `argocd/apps/` | Idem, para as aplicações da loja: uma `Application` por serviço, no `AppProject` `apps` (só este repositório, só o namespace `prod`, sem recursos de cluster) |
 | `platform/<ferramenta>/` | Configuração de cada ferramenta. Com recursos próprios além do chart oficial (MetalLB), é um chart "embrulho": `Chart.yaml` com o chart oficial como dependência (versão fixada), `values.yaml` e `templates/`. Sem recursos extras (Traefik), é só o `values.yaml`, lido pela Application junto com o chart oficial (várias fontes) |
-| `apps/` | Charts das aplicações da loja (ainda sem conteúdo) |
+| `apps/boutique-common/` | Chart de biblioteca (`type: library`): templates de Deployment, Service e Ingress, com contextos de segurança (não root, sistema de arquivos só de leitura, sem capabilities) e sondas gRPC/HTTP/TCP |
+| `apps/<serviço>/` | Um chart por serviço (11), com `Chart.yaml` (dependência `file://../boutique-common`), `templates/manifests.yaml` (uma linha que chama a biblioteca) e `values/prod.yaml` (imagem, porta, variáveis de ambiente, sondas, recursos). A tag de imagem (`image.tag`) é o único campo que a CI altera |
 
 ## Plataforma
 
@@ -23,3 +24,7 @@ O repositório é público para que o Argo CD o leia por HTTPS, sem credenciais.
 | Ingress do Argo CD | `argocd` | `argocd.local` → `argocd-server`, atendido pelo Traefik. Manifesto simples em `platform/argocd/`, sem chart. O Argo CD em si é instalado na preparação do cluster, sem Ingress |
 
 Os namespaces das ferramentas são criados pelo Argo CD (`CreateNamespace`). Os de ambiente das aplicações (`prod`) são criados na preparação do cluster, fora deste repositório.
+
+## Aplicações
+
+Os serviços usam as imagens `docker.io/mlcbalmant/boutique:prod-svc-<serviço>-<commit>`, publicadas pela pipeline do repositório das aplicações. O frontend atende em `loja.local` (Ingress do Traefik) e o Redis do carrinho é `redis-cart:6379`, da plataforma.

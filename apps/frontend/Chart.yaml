@@ -1,0 +1,9 @@
+apiVersion: v2
+name: frontend
+description: Interface web da loja (Go, HTTP); chama todos os serviços por gRPC
+type: application
+version: 0.1.0
+dependencies:
+  - name: boutique-common
+    version: 0.1.0
+    repository: "file://../boutique-common"

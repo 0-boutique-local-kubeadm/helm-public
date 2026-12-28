@@ -1,0 +1,40 @@
+nameOverride: currencyservice
+replicaCount: 1
+
+image:
+  tag: prod-svc-currencyservice-b769eda  # a CI atualiza só este campo
+  pullPolicy: IfNotPresent
+
+containerPort: 7000
+
+env:
+  - name: PORT
+    value: "7000"
+  - name: DISABLE_PROFILER
+    value: "1"
+
+service:
+  enabled: true
+  type: ClusterIP
+  port: 7000
+  portName: grpc
+
+ingress:
+  enabled: false
+
+probes:
+  enabled: true
+  type: grpc
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi
+
+global:
+  namespace: prod
+  imageRepository: docker.io/mlcbalmant/boutique
+  ingressClassName: traefik

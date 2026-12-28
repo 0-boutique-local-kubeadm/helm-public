@@ -1,0 +1,36 @@
+nameOverride: loadgenerator
+replicaCount: 1
+
+image:
+  tag: prod-svc-loadgenerator-b769eda  # a CI atualiza só este campo
+  pullPolicy: IfNotPresent
+
+env:
+  - name: FRONTEND_ADDR
+    value: "frontend:80"
+  - name: USERS
+    value: "10"
+  - name: RATE
+    value: "1"
+
+service:
+  enabled: false  # só faz requisições, não recebe
+
+ingress:
+  enabled: false
+
+probes:
+  enabled: false  # sem porta: nada a sondar
+
+resources:
+  requests:
+    cpu: 300m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+global:
+  namespace: prod
+  imageRepository: docker.io/mlcbalmant/boutique
+  ingressClassName: traefik

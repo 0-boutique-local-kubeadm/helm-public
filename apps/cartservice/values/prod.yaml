@@ -1,0 +1,40 @@
+nameOverride: cartservice
+replicaCount: 1
+
+image:
+  tag: prod-svc-cartservice-b769eda  # a CI atualiza só este campo
+  pullPolicy: IfNotPresent
+
+containerPort: 7070
+
+env:
+  - name: REDIS_ADDR
+    value: "redis-cart:6379"
+
+service:
+  enabled: true
+  type: ClusterIP
+  port: 7070
+  portName: grpc
+
+ingress:
+  enabled: false
+
+probes:
+  enabled: true
+  type: grpc
+  readinessInitialDelay: 15
+  livenessInitialDelay: 15
+
+resources:
+  requests:
+    cpu: 200m
+    memory: 64Mi
+  limits:
+    cpu: 300m
+    memory: 128Mi
+
+global:
+  namespace: prod
+  imageRepository: docker.io/mlcbalmant/boutique
+  ingressClassName: traefik

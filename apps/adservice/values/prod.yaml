@@ -1,0 +1,40 @@
+nameOverride: adservice
+replicaCount: 1
+
+image:
+  tag: prod-svc-adservice-b769eda  # a CI atualiza só este campo
+  pullPolicy: IfNotPresent
+
+containerPort: 9555
+
+env:
+  - name: PORT
+    value: "9555"
+
+service:
+  enabled: true
+  type: ClusterIP
+  port: 9555
+  portName: grpc
+
+ingress:
+  enabled: false
+
+probes:
+  enabled: true
+  type: grpc
+  readinessInitialDelay: 20
+  livenessInitialDelay: 15
+
+resources:
+  requests:
+    cpu: 200m
+    memory: 180Mi
+  limits:
+    cpu: 300m
+    memory: 300Mi
+
+global:
+  namespace: prod
+  imageRepository: docker.io/mlcbalmant/boutique
+  ingressClassName: traefik

@@ -1,0 +1,5 @@
+apiVersion: v2
+name: boutique-common
+description: Chart de biblioteca da Online Boutique (Deployment, Service e Ingress), usado pelos charts dos serviços
+type: library  # não instala nada sozinho: só fornece templates para os outros charts
+version: 0.1.0

@@ -1,0 +1,28 @@
+# Application do Argo CD: instala o chart apps/emailservice no namespace prod, com os valores do ambiente de produção.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: emailservice
+  namespace: argocd
+spec:
+  project: apps  # AppProject restrito: só este repositório, só o namespace prod, sem recursos de cluster
+  source:
+    repoURL: https://github.com/0-boutique-local-kubeadm/helm-public.git
+    targetRevision: main
+    path: apps/emailservice  # pasta do chart neste repositório
+    helm:
+      valueFiles:
+        - values/prod.yaml  # valores do ambiente (relativo à pasta do chart)
+  destination:
+    server: https://kubernetes.default.svc  # o próprio cluster
+    namespace: prod
+  syncPolicy:
+    automated:
+      prune: true  # remove do cluster o que saiu do git
+      selfHeal: true  # desfaz alteração manual feita no cluster
+    retry:
+      limit: 5  # tenta de novo se falhar
+      backoff:
+        duration: 10s
+        factor: 2
+        maxDuration: 3m

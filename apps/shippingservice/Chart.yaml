@@ -1,0 +1,9 @@
+apiVersion: v2
+name: shippingservice
+description: Cálculo de frete, simulado (Go, gRPC)
+type: application
+version: 0.1.0
+dependencies:
+  - name: boutique-common
+    version: 0.1.0
+    repository: "file://../boutique-common"

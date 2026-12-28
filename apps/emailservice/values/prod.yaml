@@ -1,0 +1,41 @@
+nameOverride: emailservice
+replicaCount: 1
+
+image:
+  tag: prod-svc-emailservice-b769eda  # a CI atualiza só este campo
+  pullPolicy: IfNotPresent
+
+containerPort: 8080
+
+env:
+  - name: PORT
+    value: "8080"
+  - name: DISABLE_PROFILER
+    value: "1"
+
+service:
+  enabled: true
+  type: ClusterIP
+  port: 5000
+  targetPort: 8080
+  portName: grpc
+
+ingress:
+  enabled: false
+
+probes:
+  enabled: true
+  type: grpc
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi
+
+global:
+  namespace: prod
+  imageRepository: docker.io/mlcbalmant/boutique
+  ingressClassName: traefik

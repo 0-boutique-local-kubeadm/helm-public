@@ -1,0 +1,6 @@
+dependencies:
+- name: boutique-common
+  repository: file://../boutique-common
+  version: 0.1.0
+digest: sha256:e6f0747e49125038646af970f347e112ff8f9e153535ef96ed3d3fc90a752050
+generated: "2026-12-27T23:11:06.226466361-03:00"

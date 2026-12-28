@@ -1,0 +1,9 @@
+apiVersion: v2
+name: productcatalogservice
+description: Catálogo de produtos da Online Boutique (gRPC, lê o products.json da imagem)
+type: application
+version: 0.1.0
+dependencies:
+  - name: boutique-common
+    version: 0.1.0
+    repository: "file://../boutique-common"
